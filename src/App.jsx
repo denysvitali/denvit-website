@@ -145,6 +145,7 @@ const talks = [
   },
 ];
 
+const travel = "goodbye-travel-agents-hello-ai-agents";
 const posts = [
   {
     title: "postmarketOS-powered Kubernetes cluster",
@@ -162,7 +163,7 @@ const posts = [
   },
   {
     title: "Goodbye Travel Agents, Hello AI Agents",
-    slug: "goodbye-travel-agents-hello-ai-agents",
+    slug: travel,
     date: "2026-05-16",
     minutes: 19,
     image: "japan",
@@ -337,7 +338,7 @@ function Landscape({ night, toggle }) {
         aria-pressed={reveal}
         onClick={() => setReveal(!reveal)}
       >
-        {reveal ? "Hide labels" : "Explore the desk"}
+        {reveal ? "Hide labels" : "Explore the scene"}
       </button>
       {!panned && !reveal && night !== null && (
         <span className="pan-hint" aria-hidden="true">Swipe to pan →</span>
@@ -351,6 +352,15 @@ function Landscape({ night, toggle }) {
         }}
       >
         <div className="workbench">
+          <div className="island">
+            <div className="hillside">
+              <a className="dish" href="#talks"><span>Talks</span></a>
+              <a className="beacon" href="#research"><span>Security research</span></a>
+              <a className="station" href={blog + "/posts/" + travel + "/"}>
+                <span>AI travel planner ↗</span>
+              </a>
+            </div>
+          </div>
           <a
             className="train"
             href={github + "/gtfs-server"}

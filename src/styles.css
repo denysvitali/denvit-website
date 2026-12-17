@@ -829,7 +829,7 @@ a {
   .pan-hint {
     top: 18px;
     bottom: auto;
-    left: calc(5% + 141px);
+    left: calc(5% + 155px);
     right: auto;
     background: none;
     padding-inline: 0;
@@ -1002,4 +1002,94 @@ a {
   .pan-hint { display: block; }
   .explore { display: block; }
   .explore[hidden] { display: none; }
+}
+
+.island { display: none; }
+@media (max-width: 800px), (any-pointer: coarse) {
+  .island {
+    display: block;
+    position: absolute;
+    right: 100%;
+    width: 60%;
+    height: 100%;
+  }
+  /* Reflect the edge of the bay behind the new shoreline. */
+  .island::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--landscape) left bottom / 440% 100% no-repeat;
+    transform: scaleX(-1);
+    mask-image: linear-gradient(transparent, black 17%);
+  }
+  .hillside {
+    position: absolute;
+    inset: 32% -1% 0 0;
+  }
+  .hillside::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(/images/island.webp) center / 100% 100%;
+  }
+  [data-theme="night"] .hillside::before {
+    filter: brightness(.48) saturate(.75) hue-rotate(42deg);
+  }
+  [data-theme="sunset"] .hillside::before {
+    filter: brightness(.75) sepia(.5) hue-rotate(-32deg);
+  }
+  [data-theme="sunrise"] .hillside::before {
+    filter: sepia(.2) hue-rotate(-14deg);
+  }
+  .hillside a {
+    position: absolute;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .dish { left: 6%; top: 0; width: 21%; height: 36%; }
+  .beacon { left: 46%; top: 15%; width: 14%; height: 38%; }
+  .station { left: 66%; top: 62%; width: 27%; height: 23%; }
+  .beacon::before {
+    content: "";
+    position: absolute;
+    top: 23%;
+    left: 50%;
+    width: 12%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fffbd4;
+    box-shadow: 0 0 9px 4px #ffbe42;
+  }
+  .hillside span {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(10px, 2.7vw, 14px);
+    white-space: nowrap;
+    font-weight: 650;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: 5px;
+    padding: 4px 6px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hillside a:is(:hover,:focus-visible) span,
+  .scene[data-reveal="true"] .hillside span { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .beacon::before { animation: signal 4s ease-in-out infinite; }
+  @keyframes signal {
+    0%, 70%, 100% { opacity: .35; }
+    85% { opacity: 1; transform: scale(1.9); }
+  }
+}
+@media (max-width: 800px) {
+  .dish span { bottom: auto; top: 100%; }
+  .train span { bottom: 210%; }
+}
+@media (min-width: 801px) and (any-pointer: coarse) {
+  .hillside { top: 44%; }
+  .hillside :is(.dish,.beacon) span { bottom: auto; top: 100%; }
 }
