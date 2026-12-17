@@ -480,6 +480,9 @@ function Home({ night, toggle }) {
       <section className="projects wrap" aria-labelledby="upstream">
         <div className="bar">
           <h2 id="upstream">Upstream contributions</h2>
+          <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Adenysvitali+-user%3Adenysvitali">
+            All merged PRs <ArrowUpRight />
+          </a>
         </div>
         {upstream.map((item) => (
           <ProjectLink key={item.href} {...item} />

@@ -418,6 +418,8 @@ a {
   padding-top: 0;
 }
 .projects .bar {
+  gap: 12px;
+  flex-wrap: wrap;
   margin-bottom: 24px;
 }
 .project-link {
