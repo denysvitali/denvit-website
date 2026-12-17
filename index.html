@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Denys Vitali is a security researcher and developer who writes about Linux, reverse engineering, and open source projects."
+    />
+    <link rel="icon" href="/images/penguin.svg" type="image/svg+xml" />
+    <link
+      rel="alternate"
+      href="https://blog.denv.it/index.xml"
+      title="/dev/random"
+      type="application/rss+xml"
+    />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "night")
+          document.documentElement.dataset.theme = "night";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

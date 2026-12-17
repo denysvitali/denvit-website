@@ -1,9 +1,10 @@
-FROM alpine:3.12 AS builder
-RUN apk add --no-cache hugo
-COPY . /app/
+FROM node:22-bookworm-slim AS builder
 WORKDIR /app
-RUN hugo
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
 
 FROM caddy:2-alpine
-COPY --from=builder /app/public /srv
+COPY --from=builder /app/dist /srv
 COPY Caddyfile /etc/caddy/Caddyfile

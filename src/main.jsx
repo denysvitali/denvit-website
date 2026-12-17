@@ -1,10 +1,14 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import App from "./App.jsx";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import App, { pages } from "./App";
 import "./styles.css";
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+const root = document.getElementById("root");
+const path = location.pathname.replace(/\/(index\.html)?$/, "") || "/";
+if (pages[path]) {
+  document.title = pages[path].title;
+  const app = <App path={path} />;
+  if (root.hasChildNodes()) hydrateRoot(root, app);
+  else createRoot(root).render(app);
+} else {
+  location.replace("/");
+}

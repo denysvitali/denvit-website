@@ -1,189 +1,383 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
-  ArrowUpRight,
-  BriefcaseBusiness,
-  Camera,
-  Code2,
-  MessageCircle,
-  Send,
-  ShieldCheck,
-  Terminal,
-} from "lucide-react";
-import TerminalHome from "./proposals/TerminalHome";
-import DepartureBoard from "./proposals/DepartureBoard";
-import GitGraph from "./proposals/GitGraph";
-import EmployeeBadge from "./proposals/EmployeeBadge";
+  siGithub,
+  siInstagram,
+  siLinkedin,
+  siTelegram,
+  siX,
+} from "simple-icons";
 
-const primaryLink = {
-  title: "Blog",
-  href: "https://blog.denv.it",
-  label: "blog.denv.it",
-};
-
-const socialLinks = [
+const blog = "https://blog.denv.it";
+const github = "https://github.com/denysvitali";
+const cv = "https://cv.denv.it";
+const mathjs = "https://jwlss.pw/mathjs/";
+const research = [
   {
-    title: "GitHub",
-    href: "https://github.com/denysvitali",
-    label: "github.com/denysvitali",
-    icon: Code2,
+    name: "math.js",
+    description:
+      "A remote code execution flaw I discovered with @CapacitorSet.",
+    href: mathjs,
   },
   {
-    title: "LinkedIn",
-    href: "https://www.linkedin.com/in/denysvitali",
-    label: "linkedin.com/in/denysvitali",
-    icon: BriefcaseBusiness,
+    name: "UNK_DeadDrop",
+    description: "Proofpoint’s report on the malware campaign I investigated.",
+    href: "https://www.proofpoint.com/us/blog/threat-insight/dont-fear-repo-unkdeaddrop-phishing-campaign-targets-developers-steal",
   },
   {
-    title: "Telegram",
-    href: "https://t.me/denvit",
-    label: "t.me/denvit",
-    icon: Send,
-  },
-  {
-    title: "Instagram",
-    href: "https://instagram.com/denvit",
-    label: "instagram.com/denvit",
-    icon: Camera,
-  },
-  {
-    title: "X",
-    href: "https://x.com/DenysVitali",
-    label: "x.com/DenysVitali",
-    icon: MessageCircle,
+    name: "Rental fraud",
+    description:
+      "I followed a fake apartment listing through to the payment request.",
+    href: blog + "/posts/when-the-apartment-listing-is-too-good-to-be-true/",
   },
 ];
 
-function App() {
-  const [path, setPath] = useState(() => window.location.pathname);
+const ports = [
+  {
+    device: "Pixel C",
+    repo: "linux-on-pixel-c",
+    description: "Arch Linux ARM on Google’s 2015 Android tablet.",
+  },
+  {
+    device: "Surface Pro X",
+    repo: "surface-pro-x-linux",
+    description: "Linux kernel patches for Microsoft’s SQ2 hardware.",
+  },
+  {
+    device: "Daylight DC-1",
+    repo: "dc-1-pmos",
+    description: "Alpine Linux with Plasma Mobile on a paper-like display.",
+  },
+];
 
-  useEffect(() => {
-    const onPopState = () => setPath(window.location.pathname);
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, []);
+const profiles = [
+  [siGithub, github],
+  [siLinkedin, "https://www.linkedin.com/in/denysvitali"],
+  [siX, "https://x.com/DenysVitali"],
+  [siTelegram, "https://t.me/denvit"],
+  [siInstagram, "https://instagram.com/denvit"],
+];
 
-  const navigate = (href) => {
-    window.history.pushState({}, "", href);
-    setPath(window.location.pathname);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+const posts = [
+  {
+    title: "postmarketOS-powered Kubernetes cluster",
+    slug: "pmos-k3s-cluster",
+    date: "2024-11-25",
+    minutes: 19,
+    image: "phones",
+  },
+  {
+    title: "Inside a malware campaign targeting developers",
+    slug: "i-was-likely-targeted-by-dprk-in-a-sophisticated-developer-malware-campaign",
+    date: "2026-05-25",
+    minutes: 16,
+    image: "laptop",
+  },
+  {
+    title: "Goodbye Travel Agents, Hello AI Agents",
+    slug: "goodbye-travel-agents-hello-ai-agents",
+    date: "2026-05-16",
+    minutes: 19,
+    image: "japan",
+  },
+];
 
-  if (path === "/android/privacy") {
-    return <PrivacyPage navigate={navigate} />;
-  }
+export const pages = {
+  "/": { title: "Denys Vitali", component: Home },
+  "/about": { title: "About · Denys Vitali", component: About },
+  "/android/privacy": {
+    title: "Privacy Policy · Denys Vitali",
+    component: PrivacyPage,
+  },
+};
 
-  if (path === "/about") {
-    return <AboutPage navigate={navigate} />;
-  }
-
-  if (path === "/terminal") {
-    return <TerminalHome />;
-  }
-
-  if (path === "/departures") {
-    return <DepartureBoard />;
-  }
-
-  if (path === "/git") {
-    return <GitGraph />;
-  }
-
-  if (path === "/card") {
-    return <EmployeeBadge />;
-  }
-
-  return <HomePage navigate={navigate} />;
-}
-
-function HomePage({ navigate }) {
+function ArrowUpRight() {
   return (
-    <main className="site-shell">
-      <BackgroundTexture />
-      <header className="topbar">
-        <button className="brand-mark" onClick={() => navigate("/")}>
-          <Terminal size={19} aria-hidden="true" />
-          <span>denv.it</span>
-        </button>
-        <nav className="topnav" aria-label="Primary">
-          <button onClick={() => navigate("/about")}>About</button>
-          <button onClick={() => navigate("/android/privacy")}>Privacy</button>
-        </nav>
-      </header>
-
-      <section className="center-stage" aria-labelledby="home-title">
-        <div className="identity">
-          <p className="kicker">denv.it</p>
-          <h1 id="home-title">Denys Vitali</h1>
-          <p className="intro">
-            Software systems, reverse engineering, Go, Kubernetes, security,
-            and automation that solves real problems.
-          </p>
-        </div>
-
-        <BlogPanel />
-
-        <nav className="link-rail" aria-label="Social links">
-          {socialLinks.map((link) => (
-            <SocialLink key={link.href} link={link} />
-          ))}
-        </nav>
-      </section>
-    </main>
+    <svg className="arrow" viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        d="M3 13 13 3M3 3h10v10"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+    </svg>
   );
 }
 
-function BlogPanel() {
+export default function App({ path }) {
+  const { component: Page } = pages[path];
+  const [night, setNight] = useState(null);
+  useEffect(
+    () => setNight(document.documentElement.dataset.theme === "night"),
+    [],
+  );
+
+  function toggle() {
+    const theme = night ? "day" : "night";
+    document.documentElement.dataset.theme = theme;
+    setNight(!night);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {}
+  }
+
   return (
-    <div className="blog-panel-wrap">
-      <a className="blog-panel" href={primaryLink.href}>
-        <span className="panel-line" aria-hidden="true" />
-        <small>/dev/random</small>
-        <strong>Blog</strong>
-        <span className="blog-url">
-          {primaryLink.label}
-          <ArrowUpRight size={22} aria-hidden="true" />
-        </span>
-        <p>Long-form notes on the systems I build, break, host, and automate.</p>
-      </a>
+    <div className="site">
+      <header className="wrap bar">
+        <a className="brand" href="/">
+          <img src="/images/penguin.svg" alt="" width="36" height="36" />
+          denv.it
+        </a>
+        <nav aria-label="Main">
+          <a href="/about/">About</a>
+          <a href={cv}>
+            CV <ArrowUpRight />
+          </a>
+          <a href={blog}>
+            Blog <ArrowUpRight />
+          </a>
+          <ThemeSwitch night={night} toggle={toggle} />
+        </nav>
+      </header>
+      <main>
+        {Page === Home ? (
+          <Home night={night} toggle={toggle} />
+        ) : (
+          <article className="document wrap">
+            <Page />
+          </article>
+        )}
+      </main>
+      <footer className="wrap bar">
+        <span>© Denys Vitali</span>
+        <nav aria-label="Footer">
+          <a href="/android/privacy/">Privacy</a>
+          <a href={blog + "/index.xml"}>
+            RSS <ArrowUpRight />
+          </a>
+        </nav>
+      </footer>
     </div>
   );
 }
 
-function SocialLink({ link }) {
-  const Icon = link.icon;
-
+function ThemeSwitch({ night, toggle }) {
   return (
-    <a href={link.href} aria-label={link.label}>
-      <Icon size={18} aria-hidden="true" />
-      <span>{link.title}</span>
+    <button
+      id="theme"
+      type="button"
+      aria-label="Night mode"
+      aria-pressed={night}
+      hidden={night === null}
+      onClick={toggle}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {night ? (
+          <path d="M11 0h2v4h-2zM20 11h4v2h-4zM0 11h4v2H0zM11 20h2v4h-2zM3 3h2v2h2v2H5V5H3zM17 17h2v2h2v2h-2v-2h-2zM17 5h2V3h2v2h-2v2h-2zM3 19h2v-2h2v2H5v2H3zM9 6h6v1h2v2h1v6h-1v2h-2v1H9v-1H7v-2H6V9h1V7h2z" />
+        ) : (
+          <path d="M10 2H6v2H4v2H2v4H1v6h2v3h3v2h4v1h5v-1h3v-2h2v-2h2v-4h-2v2h-6v-1h-3v-2H9V9H8V5h2zM17 2h2v3h3v2h-3v3h-2V7h-3V5h3z" />
+        )}
+      </svg>
+    </button>
+  );
+}
+
+function Landscape({ night, toggle }) {
+  return (
+    <div className="scene">
+      <div className="workbench">
+        {ports.map(({ device, repo }) => (
+          <a
+            key={repo}
+            className="device"
+            data-device={device}
+            href={github + "/" + repo}
+            aria-label={device + " Linux project on GitHub"}
+          >
+            <span>
+              {device} <ArrowUpRight />
+            </span>
+          </a>
+        ))}
+        <button
+          type="button"
+          className="lamp"
+          onClick={toggle}
+          hidden={night === null}
+          aria-label="Desk lamp night mode"
+          aria-pressed={night}
+          title={night ? "Switch to day" : "Switch to night"}
+        />
+      </div>
+      <svg
+        aria-hidden="true"
+        className="birds"
+        viewBox="0 0 84 44"
+        fill="currentColor"
+      >
+        <path id="bird" d="M0 0h5v2h3v2h2V2h3V0h5v2h-4v2h-3v3H7V4H4V2H0z" />
+        <use href="#bird" transform="translate(32 19) scale(.8)" />
+        <use href="#bird" transform="translate(61 5) scale(.62)" />
+      </svg>
+      <span className="meteor" />
+    </div>
+  );
+}
+
+function Home({ night, toggle }) {
+  return (
+    <>
+      <section className="hero" aria-labelledby="name">
+        <div className="intro wrap">
+          <h1 id="name">Denys Vitali</h1>
+          <p>
+            I’m a <a href="#research">security researcher</a>. I build developer
+            tools and port Linux to devices that never asked for it.
+          </p>
+          <div className="actions">
+            <a className="cta" href={blog}>
+              Read my blog <ArrowUpRight />
+            </a>
+            <nav aria-label="Social profiles">
+              {profiles.map(([icon, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  aria-label={icon.title}
+                  title={icon.title}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={icon.path} />
+                  </svg>
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+        <Landscape night={night} toggle={toggle} />
+      </section>
+      <section className="posts wrap" aria-labelledby="writing">
+        <div className="bar">
+          <h2 id="writing">From the blog</h2>
+          <a href={blog + "/posts/"}>
+            All posts <ArrowUpRight />
+          </a>
+        </div>
+        <div className="stories">
+          {posts.map(({ title, slug, image, date, minutes }) => (
+            <a key={slug} href={blog + "/posts/" + slug + "/"}>
+              <img
+                src={"/images/" + image + ".webp"}
+                alt=""
+                width="840"
+                height="346"
+              />
+              <div className="meta">
+                <time dateTime={date}>
+                  {new Date(date).toLocaleDateString("en-US", {
+                    dateStyle: "medium",
+                    timeZone: "UTC",
+                  })}
+                </time>
+                {" · "}
+                {minutes} min read
+              </div>
+              <h3>{title}</h3>
+            </a>
+          ))}
+        </div>
+      </section>
+      <section
+        className="projects wrap"
+        id="research"
+        aria-labelledby="security"
+      >
+        <div className="bar">
+          <h2 id="security">Security research</h2>
+        </div>
+        {research.map(({ name, href, description }) => (
+          <ProjectLink
+            key={href}
+            name={name}
+            href={href}
+            description={description}
+          />
+        ))}
+      </section>
+      <section className="projects wrap" aria-labelledby="code">
+        <div className="bar">
+          <h2 id="code">Linux on everything</h2>
+          <a href={github}>
+            GitHub <ArrowUpRight />
+          </a>
+        </div>
+        {ports.map(({ device, repo, description }) => (
+          <ProjectLink
+            key={repo}
+            name={device}
+            href={github + "/" + repo}
+            description={description}
+          />
+        ))}
+      </section>
+    </>
+  );
+}
+
+function ProjectLink({ name, href, description }) {
+  return (
+    <a className="project-link" href={href}>
+      <strong>{name}</strong>
+      <span>{description}</span>
+      <ArrowUpRight />
     </a>
   );
 }
 
-function AboutPage({ navigate }) {
+function About() {
   return (
-    <DocumentPage navigate={navigate} label="about" icon={Terminal}>
-      <h1>Denys Vitali</h1>
+    <>
+      <h1>About me</h1>
       <p>
-        I write about technology with a focus on reverse engineering, Go,
-        Kubernetes, self-hosted infrastructure, open source, and practical
-        automation.
+        I’m Denys Vitali, a security researcher and developer. I build tools for
+        developers, from pipelines that ship software to sandboxes where coding
+        agents run.
       </p>
       <p>
-        The blog is where the longer notes live: homelab architecture, security
-        analysis, AI-assisted development workflows, and the occasional travel
-        system that got built because it was useful.
+        Together with @CapacitorSet, I discovered a{" "}
+        <a href={mathjs}>remote code execution vulnerability in math.js</a>. I
+        also <a href="/#research">investigate scams and malware campaigns</a>.
       </p>
       <p>
-        Start at <a href="https://blog.denv.it">blog.denv.it</a>.
+        At Niantic, I built tools to catch cloud configuration mistakes. At Open
+        Systems, I worked on observability for more than 10,000 devices and
+        contributed fixes to Prometheus Operator and Jaeger.
       </p>
-    </DocumentPage>
+      <p>
+        I like finding out what hardware can do once you get past the software
+        it shipped with. I’ve worked on Linux for the{" "}
+        <a href="https://github.com/pixelc-linux/documentation">Pixel C</a>,{" "}
+        <a href={github + "/surface-pro-x-linux"}>Surface Pro X</a> and{" "}
+        <a href={github + "/dc-1-pmos"}>Daylight DC-1</a>. Here are{" "}
+        <a href="https://x.com/DenysVitali/status/2093443438230299015">
+          photos of the Surface and Daylight running Linux
+        </a>
+        .
+      </p>
+      <p>
+        I also turned old phones into a{" "}
+        <a href={blog + "/posts/pmos-k3s-cluster/"}>Kubernetes cluster</a>.
+      </p>
+      <p>
+        Read <a href={cv}>my CV</a>, browse <a href={github}>my projects</a>, or
+        say hello on <a href="https://t.me/denvit">Telegram</a>.
+      </p>
+    </>
   );
 }
 
-function PrivacyPage({ navigate }) {
+function PrivacyPage() {
   return (
-    <DocumentPage navigate={navigate} label="android" icon={ShieldCheck}>
+    <>
       <h1>Privacy Policy</h1>
       <p>
         This privacy policy applies to all apps developed by Denys Vitali and
@@ -210,38 +404,6 @@ function PrivacyPage({ navigate }) {
         If you have any questions or concerns about this privacy policy, please
         contact me at <a href="mailto:privacy@denv.it">privacy@denv.it</a>.
       </p>
-    </DocumentPage>
+    </>
   );
 }
-
-function DocumentPage({ navigate, label, icon: Icon, children }) {
-  return (
-    <main className="document-page">
-      <BackgroundTexture />
-      <header className="topbar document-topbar">
-        <button className="brand-mark" onClick={() => navigate("/")}>
-          <Terminal size={19} aria-hidden="true" />
-          <span>denv.it</span>
-        </button>
-        <a className="quiet-link" href={primaryLink.href}>
-          Blog
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
-      </header>
-
-      <article className="document-card">
-        <p className="document-kicker">
-          <Icon size={18} aria-hidden="true" />
-          {label}
-        </p>
-        {children}
-      </article>
-    </main>
-  );
-}
-
-function BackgroundTexture() {
-  return <div className="background-texture" aria-hidden="true" />;
-}
-
-export default App;
