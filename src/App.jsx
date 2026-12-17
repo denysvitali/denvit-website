@@ -228,8 +228,7 @@ function Home({ night, toggle }) {
         <div className="intro wrap">
           <h1 id="name">Denys Vitali</h1>
           <p>
-            I’m a <a href="#research">security researcher</a>. I build developer
-            tools and port Linux to devices that never asked for it.
+            I <a href="#code">build</a> and <a href="#research">break</a> stuff.
           </p>
           <div className="actions">
             <a className="cta" href={blog}>
