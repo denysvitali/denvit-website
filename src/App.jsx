@@ -11,6 +11,32 @@ const blog = "https://blog.denv.it";
 const github = "https://github.com/denysvitali";
 const cv = "https://cv.denv.it";
 const mathjs = "https://jwlss.pw/mathjs/";
+const upstream = [
+  {
+    name: "Prometheus Operator",
+    description:
+      "Fixed Alertmanager peer discovery when using a custom Kubernetes Service.",
+    href: "https://github.com/prometheus-operator/prometheus-operator/pull/7512",
+  },
+  {
+    name: "Jaeger",
+    description: "Added the pprof extension for CPU and memory profiling.",
+    href: "https://github.com/jaegertracing/jaeger/pull/7073",
+  },
+  {
+    name: "Waypoint",
+    description: "Made deployment URLs visible in the Waypoint UI.",
+    href: "https://github.com/hashicorp/waypoint/pull/1739",
+  },
+];
+
+const campaign =
+  "i-was-likely-targeted-by-dprk-in-a-sophisticated-developer-malware-campaign";
+const invitation =
+  "mailto:denys@denv.it?subject=Speaking%20invitation&body=" +
+  encodeURIComponent(
+    "Hi Denys,\n\nEvent: \nDate: \nAudience: \nFormat and location: \nTopic: ",
+  );
 const research = [
   {
     name: "math.js",
@@ -25,7 +51,7 @@ const research = [
   },
   {
     name: "UNK_DeadDrop",
-    description: "Proofpoint’s report on the malware campaign I investigated.",
+    original: blog + "/posts/" + campaign + "/",
     href: "https://www.proofpoint.com/us/blog/threat-insight/dont-fear-repo-unkdeaddrop-phishing-campaign-targets-developers-steal",
   },
   {
@@ -39,16 +65,20 @@ const research = [
 const ports = [
   {
     device: "Pixel C",
+    id: "pixel",
     href: "https://github.com/pixelc-linux/documentation",
     description: "Arch Linux ARM on Google’s 2015 Android tablet.",
   },
   {
     device: "Surface Pro X",
+    id: "surface",
     href: github + "/surface-pro-x-linux",
     description: "Linux kernel patches for Microsoft’s SQ2 hardware.",
   },
   {
     device: "Daylight DC-1",
+    id: "daylight",
+    docs: "https://github.com/denysvitali/dc-1-pmos/tree/HEAD/docs",
     href: github + "/dc-1-pmos",
     description: "Alpine Linux with Plasma Mobile on a paper-like display.",
   },
@@ -101,7 +131,7 @@ const posts = [
   },
   {
     title: "Inside a malware campaign targeting developers",
-    slug: "i-was-likely-targeted-by-dprk-in-a-sophisticated-developer-malware-campaign",
+    slug: campaign,
     date: "2026-05-25",
     minutes: 16,
     image: "laptop",
@@ -214,21 +244,67 @@ function ThemeSwitch({ night, toggle }) {
 }
 
 function Landscape({ night, toggle }) {
+  const [reveal, setReveal] = useState(false);
   return (
-    <div className="scene">
+    <div className="scene" data-reveal={reveal}>
+      <button
+        className="explore"
+        hidden={night === null}
+        aria-pressed={reveal}
+        onClick={() => setReveal(!reveal)}
+      >
+        {reveal ? "Hide labels" : "Explore the desk"}
+      </button>
+      <a
+        className="train"
+        href={github + "/gtfs-server"}
+        aria-label="GTFS server on GitHub"
+      >
+        <span>
+          Next stop
+          <br />
+          <b>gtfs-server ↗</b>
+        </span>
+      </a>
       <div className="workbench">
-        {ports.map(({ device, href }) => (
-          <a
-            key={href}
-            className="device"
-            data-device={device}
-            href={href}
-            aria-label={device + " Linux project on GitHub"}
-          >
-            <span>
-              {device} <ArrowUpRight />
-            </span>
-          </a>
+        {ports.map(({ device, href, id, description, docs }) => (
+          <React.Fragment key={id}>
+            <button
+              className="device"
+              data-device={device}
+              popoverTarget={id}
+              hidden={night === null}
+              aria-label={"Explore " + device}
+            >
+              <span>{device}</span>
+            </button>
+            <div
+              id={id}
+              popover="auto"
+              role="dialog"
+              aria-labelledby={id + "-heading"}
+              className="port"
+            >
+              <button
+                popoverTarget={id}
+                popoverTargetAction="hide"
+                aria-label="Close"
+              >
+                ×
+              </button>
+              <h2 id={id + "-heading"}>{device}</h2>
+              <p>{description}</p>
+              <a href={href}>
+                {id === "pixel" ? "Project documentation" : "GitHub repository"}{" "}
+                <ArrowUpRight />
+              </a>
+              {docs && (
+                <a href={docs}>
+                  Documentation <ArrowUpRight />
+                </a>
+              )}
+            </div>
+          </React.Fragment>
         ))}
         <button
           type="button"
@@ -238,7 +314,9 @@ function Landscape({ night, toggle }) {
           aria-label="Desk lamp night mode"
           aria-pressed={night}
           title={night ? "Switch to day" : "Switch to night"}
-        />
+        >
+          <span>{night ? "Day" : "Night"}</span>
+        </button>
       </div>
       <svg
         aria-hidden="true"
@@ -319,7 +397,12 @@ function Home({ night, toggle }) {
         </div>
       </section>
       <section className="projects wrap" aria-labelledby="talks">
-        <h2 id="talks">Talks</h2>
+        <div className="bar">
+          <h2 id="talks">Talks</h2>
+          <a href={invitation}>
+            Invite me to speak <ArrowUpRight />
+          </a>
+        </div>
         <div className="talks">
           {talks.map(({ title, date, image, video, slides }) => (
             <article key={image}>
@@ -334,7 +417,8 @@ function Home({ night, toggle }) {
                   {date} · {video ? "Video" : "Slides"}
                 </div>
                 <h3>
-                  {title}&nbsp;<ArrowUpRight />
+                  {title}&nbsp;
+                  <ArrowUpRight />
                 </h3>
               </a>
               {video && slides && (
@@ -354,14 +438,28 @@ function Home({ night, toggle }) {
         <div className="bar">
           <h2 id="security">Security research</h2>
         </div>
-        {research.map(({ name, href, description }) => (
-          <ProjectLink
-            key={href}
-            name={name}
-            href={href}
-            description={description}
-          />
-        ))}
+        {research.map(({ name, href, description, original }) =>
+          original ? (
+            <div className="project-link" key={name}>
+              <strong>{name}</strong>
+              <div className="reports">
+                <a href={original}>
+                  My investigation <ArrowUpRight />
+                </a>
+                <a href={href}>
+                  Proofpoint’s analysis <ArrowUpRight />
+                </a>
+              </div>
+            </div>
+          ) : (
+            <ProjectLink
+              key={href}
+              name={name}
+              href={href}
+              description={description}
+            />
+          ),
+        )}
       </section>
       <section className="projects wrap" aria-labelledby="code">
         <div className="bar">
@@ -377,6 +475,14 @@ function Home({ night, toggle }) {
             href={href}
             description={description}
           />
+        ))}
+      </section>
+      <section className="projects wrap" aria-labelledby="upstream">
+        <div className="bar">
+          <h2 id="upstream">Upstream contributions</h2>
+        </div>
+        {upstream.map((item) => (
+          <ProjectLink key={item.href} {...item} />
         ))}
       </section>
     </>

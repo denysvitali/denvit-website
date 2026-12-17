@@ -558,7 +558,7 @@ a {
   .scene {
     position: relative;
     inset: auto;
-    height: min(53vw, 360px);
+    height: clamp(195px, 53vw, 360px);
     order: 1;
   }
   .workbench {
@@ -619,9 +619,6 @@ a {
   }
 }
 @media (min-width: 560px) and (max-width: 800px) {
-  .scene {
-    margin-top: -54px;
-  }
   .birds {
     left: 25%;
     top: 25%;
@@ -661,5 +658,178 @@ a {
     padding: 12px 9px;
     font-size: 14px;
     gap: 3px;
+  }
+}
+
+.device {
+  background: transparent;
+  padding: 0;
+}
+.device:focus-visible,
+.explore:focus-visible {
+  outline: 3px solid var(--accent);
+}
+.port {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(360px, 90vw);
+  padding: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 6px var(--ink);
+  --ink: #11213a;
+  --paper: #fffcf6;
+  --accent: #0055a2;
+}
+.port::backdrop {
+  background: #04112f70;
+}
+.port button {
+  float: right;
+  background: none;
+  font-size: 26px;
+}
+.port h2 {
+  font-size: 38px;
+}
+.port p {
+  font-size: 17px;
+  margin: 14px 0;
+  text-wrap: initial;
+}
+.port a {
+  display: block;
+  padding: 7px 0;
+  font-weight: bold;
+  color: var(--accent);
+}
+.train {
+  position: absolute;
+  left: 3%;
+  bottom: 4%;
+  width: 13%;
+  height: 8%;
+  z-index: 2;
+}
+.train span {
+  position: absolute;
+  bottom: 105%;
+  left: 0;
+  background: #141923;
+  color: #ffd167;
+  border: 2px solid #374353;
+  box-shadow: 0 3px #0d1421;
+  border-radius: 5px;
+  font: 12px/1.5 monospace;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 6px 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+.train b {
+  font: 24px/1 Jersey;
+  text-transform: none;
+}
+.train:is(:hover, :focus-visible) span,
+.scene[data-reveal="true"] :is(.device, .lamp, .train) span {
+  opacity: 1;
+}
+.lamp span {
+  position: absolute;
+  right: 95%;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  border-radius: 5px;
+  padding: 4px 6px;
+  opacity: 0;
+  pointer-events: none;
+}
+.explore {
+  position: absolute;
+  z-index: 3;
+  right: 4%;
+  top: 4%;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+}
+.reports {
+  grid-column: 2/-1;
+  display: flex;
+  gap: 12px 28px;
+  flex-wrap: wrap;
+}
+.reports a {
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 801px) and (hover: hover) {
+  .explore {
+    display: none;
+  }
+}
+@media (min-width: 801px) {
+  .explore {
+    top: auto;
+    bottom: 3%;
+  }
+}
+@media (max-width: 800px) {
+  .reports {
+    grid-column: 1/-1;
+  }
+  .scene {
+    overflow: hidden;
+  }
+
+  .explore {
+    left: 5%;
+    right: auto;
+    top: 18px;
+  }
+  .train {
+    display: none;
+  }
+  .scene[data-reveal="true"] .train {
+    display: block;
+    left: calc(5% + 104px);
+    top: 10px;
+    width: auto;
+    height: auto;
+    bottom: auto;
+  }
+  .train span {
+    position: static;
+    display: block;
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  .train b {
+    font-size: 19px;
+  }
+  .device[data-device="Surface Pro X"] span {
+    left: 25%;
+  }
+  .lamp span {
+    right: 0;
+    top: 10%;
+  }
+  .birds {
+    left: 49%;
+  }
+  .scene[data-reveal="true"] .birds {
+    display: none;
+  }
+  .device span {
+    font-size: clamp(10px, 2.7vw, 12px);
+    padding: 4px;
+    bottom: 101%;
   }
 }
