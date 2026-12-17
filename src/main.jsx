@@ -1,5 +1,6 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App, { pages } from "./App";
+import "./panorama.css";
 import "./styles.css";
 
 const root = document.getElementById("root");

@@ -1,3 +1,4 @@
+import { Panorama, Workshop, Terminal } from "./Panorama";
 import React, { useEffect, useState } from "react";
 import {
   siGithub,
@@ -145,11 +146,12 @@ const talks = [
   },
 ];
 
+const cluster = "pmos-k3s-cluster";
 const travel = "goodbye-travel-agents-hello-ai-agents";
 const posts = [
   {
     title: "postmarketOS-powered Kubernetes cluster",
-    slug: "pmos-k3s-cluster",
+    slug: cluster,
     date: "2024-11-25",
     minutes: 19,
     image: "phones",
@@ -264,7 +266,9 @@ export default function App({ path }) {
         <span>© Denys Vitali</span>
         <nav aria-label="Footer">
           <a href="mailto:denys@denv.it">Contact</a>
-          <a href={github + ".gpg"} title="Public PGP key">PGP</a>
+          <a href={github + ".gpg"} title="Public PGP key">
+            PGP
+          </a>
           <a href="/android/privacy/">Privacy</a>
           <a href={blog + "/index.xml"}>
             RSS <ArrowUpRight />
@@ -278,7 +282,11 @@ export default function App({ path }) {
 function ThemeSwitch({ night, preference, choose }) {
   return (
     <label id="theme" hidden={night === null} title="Choose scenery">
-      <select aria-label="Time of day" value={preference} onChange={e => choose(e.target.value)}>
+      <select
+        aria-label="Time of day"
+        value={preference}
+        onChange={(e) => choose(e.target.value)}
+      >
         <option value="auto">Automatic (local time)</option>
         <option value="sunrise">Sunrise</option>
         <option value="day">Day</option>
@@ -298,30 +306,47 @@ function ThemeSwitch({ night, preference, choose }) {
 
 function Harbor() {
   return (
-    <svg className="harbor" aria-hidden="true" viewBox="0 0 1984 794" preserveAspectRatio="none">
+    <svg
+      className="harbor"
+      aria-hidden="true"
+      viewBox="0 0 1984 794"
+      preserveAspectRatio="none"
+    >
       <g shapeRendering="crispEdges">
         <g className="commuter">
-          {[0, 25, 50].map(x => (
+          {[0, 25, 50].map((x) => (
             <g key={x} transform={`translate(${x} 611)`}>
               <path fill="#ede4cf" d="M0 0h22l2 3v4H0z" />
-              <path fill="#234064" d="M2 1h5v3H2zm7 0h5v3H9zm7 0h5v3h-5z"/>
-              <path fill="#bd4840" d="M0 5h24v2H0z"/>
+              <path fill="#234064" d="M2 1h5v3H2zm7 0h5v3H9zm7 0h5v3h-5z" />
+              <path fill="#bd4840" d="M0 5h24v2H0z" />
             </g>
           ))}
         </g>
-        {[0,1].map(i => (
-          <g key={i} transform={i ? "translate(172 704)" : "translate(204 669) scale(.7)"}>
+        {[0, 1].map((i) => (
+          <g
+            key={i}
+            transform={
+              i ? "translate(172 704)" : "translate(204 669) scale(.7)"
+            }
+          >
             <g className="sail">
-              <path fill="#fff4da" d="M0 0v-21L-9 0zm2 0v-15L9 0z"/>
-              <path fill="#88354c" d="M-11 1h22l-4 4H-7z"/>
-              <path fill="#fff4da" opacity=".6" d="M-18 6h23v1h-23z"/>
+              <path fill="#fff4da" d="M0 0v-21L-9 0zm2 0v-15L9 0z" />
+              <path fill="#88354c" d="M-11 1h22l-4 4H-7z" />
+              <path fill="#fff4da" opacity=".6" d="M-18 6h23v1h-23z" />
             </g>
           </g>
         ))}
-        <path className="cursor" fill="#202840" d="M1103 529h17v6h-17z"/>
+        <path className="cursor" fill="#202840" d="M1103 529h17v6h-17z" />
       </g>
       <g fill="none" stroke="#fff8e9" strokeWidth="4">
-        {[0,1,2].map(i => <path key={i} className="steam" style={{ animationDelay: -i * 1.5 + "s" }} d="M853 597q-10-10 2-20t1-20"/>)}
+        {[0, 1, 2].map((i) => (
+          <path
+            key={i}
+            className="steam"
+            style={{ animationDelay: -i * 1.5 + "s" }}
+            d="M853 597q-10-10 2-20t1-20"
+          />
+        ))}
       </g>
     </svg>
   );
@@ -329,7 +354,7 @@ function Harbor() {
 
 function Landscape({ night, toggle }) {
   const [reveal, setReveal] = useState(false);
-  const [panned, setPanned] = useState(false);
+
   return (
     <div className="scene" data-reveal={reveal}>
       <button
@@ -340,91 +365,97 @@ function Landscape({ night, toggle }) {
       >
         {reveal ? "Hide labels" : "Explore the scene"}
       </button>
-      {!panned && !reveal && night !== null && (
-        <span className="pan-hint" aria-hidden="true">Swipe to pan →</span>
-      )}
-      <div
-        className="panorama"
-        role="group"
-        aria-label="Harbor and desk panorama"
-        onScroll={panned ? undefined : event => {
-          if (Math.abs(event.currentTarget.scrollLeft) > 6) setPanned(true);
-        }}
-      >
-        <div className="workbench">
-          <div className="island">
-            <div className="hillside">
-              <a className="dish" href="#talks"><span>Talks</span></a>
-              <a className="beacon" href="#research"><span>Security research</span></a>
-              <a className="station" href={blog + "/posts/" + travel + "/"}>
-                <span>AI travel planner ↗</span>
-              </a>
-            </div>
+      <Panorama travel={blog + "/posts/" + travel + "/"}>
+        <Workshop
+          slides={talks.find((t) => t.image === "microcontroller").slides}
+          cluster={blog + "/posts/" + cluster + "/"}
+          firmware={upstream.find((pr) => pr.repo.startsWith("esp-hal")).href}
+        />
+        <div className="island">
+          <svg
+            className="distant-clouds"
+            aria-hidden="true"
+            viewBox="0 0 160 40"
+            fill="currentColor"
+          >
+            <path d="M0 36h10v-3h7v-4h6v-3h10v3h5v3h10v2h9v2h13v2H0zM79 18h12v-3h8v-4h8V7h7V3h13v4h5v6h8v3h9v2h11v2H79z" />
+          </svg>
+          <div className="hillside">
+            <a className="dish" href="#talks">
+              <span>Talks</span>
+            </a>
+            <a className="beacon" href="#research">
+              <span>Security research</span>
+            </a>
+            <a className="station" href={blog + "/posts/" + travel + "/"}>
+              <span>AI travel planner ↗</span>
+            </a>
           </div>
-          <a
-            className="train"
-            href={github + "/gtfs-server"}
-            aria-label="GTFS server on GitHub"
-          >
-            <span>
-              Next stop
-              <br />
-              <b>gtfs-server ↗</b>
-            </span>
-          </a>
-          <Harbor />
-          {ports.map(({ device, href, id, description, docs }) => (
-            <React.Fragment key={id}>
-              <button
-                className="device"
-                data-device={device}
-                popoverTarget={id}
-                hidden={night === null}
-                aria-label={"Explore " + device}
-              >
-                <span>{device}</span>
-              </button>
-              <div
-                id={id}
-                popover="auto"
-                role="dialog"
-                aria-labelledby={id + "-heading"}
-                className="port"
-              >
-                <button
-                  popoverTarget={id}
-                  popoverTargetAction="hide"
-                  aria-label="Close"
-                >
-                  ×
-                </button>
-                <h2 id={id + "-heading"}>{device}</h2>
-                <p>{description}</p>
-                <a href={href}>
-                  {id === "pixel" ? "Project documentation" : "GitHub repository"}{" "}
-                  <ArrowUpRight />
-                </a>
-                {docs && (
-                  <a href={docs}>
-                    Documentation <ArrowUpRight />
-                  </a>
-                )}
-              </div>
-            </React.Fragment>
-          ))}
-          <button
-            type="button"
-            className="lamp"
-            onClick={toggle}
-            hidden={night === null}
-            aria-label="Desk lamp night mode"
-            aria-pressed={night}
-            title={night ? "Switch to day" : "Switch to night"}
-          >
-            <span>{night ? "Day" : "Night"}</span>
-          </button>
         </div>
-      </div>
+        <a
+          className="train"
+          href={github + "/gtfs-server"}
+          aria-label="GTFS server on GitHub"
+        >
+          <span>
+            Next stop
+            <br />
+            <b>gtfs-server ↗</b>
+          </span>
+        </a>
+        <Harbor />
+        {ports.map(({ device, href, id, description, docs }) => (
+          <React.Fragment key={id}>
+            <button
+              className="device"
+              data-device={device}
+              popoverTarget={id}
+              hidden={night === null}
+              aria-label={"Explore " + device}
+            >
+              <span>{device}</span>
+            </button>
+            <div
+              id={id}
+              popover="auto"
+              role="dialog"
+              aria-labelledby={id + "-heading"}
+              className="port"
+            >
+              <button
+                popoverTarget={id}
+                popoverTargetAction="hide"
+                aria-label="Close"
+              >
+                ×
+              </button>
+              <h2 id={id + "-heading"}>{device}</h2>
+              <p>{description}</p>
+              {id === "pixel" && <Terminal />}
+              <a href={href}>
+                {id === "pixel" ? "Project documentation" : "GitHub repository"}{" "}
+                <ArrowUpRight />
+              </a>
+              {docs && (
+                <a href={docs}>
+                  Documentation <ArrowUpRight />
+                </a>
+              )}
+            </div>
+          </React.Fragment>
+        ))}
+        <button
+          type="button"
+          className="lamp"
+          onClick={toggle}
+          hidden={night === null}
+          aria-label="Desk lamp night mode"
+          aria-pressed={night}
+          title={night ? "Switch to day" : "Switch to night"}
+        >
+          <span>{night ? "Day" : "Night"}</span>
+        </button>
+      </Panorama>
       <svg
         aria-hidden="true"
         className="birds"

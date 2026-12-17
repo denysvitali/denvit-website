@@ -140,7 +140,7 @@ a {
   position: absolute;
   inset: 0;
 }
-.pan-hint { display: none; }
+
 .birds, .meteor { pointer-events: none; }
 
 /* The lamp and device links share the artwork’s coordinate system, even when cropped. */
@@ -786,55 +786,16 @@ a {
     bottom: 3%;
   }
 }
-@media (max-width: 800px), (any-pointer: coarse) {
-  .panorama {
-    /* Start at the desk on the right, with native touch inertia and zoom. */
-    direction: rtl;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-  .workbench {
-    direction: ltr;
-    position: relative;
-    height: 100%;
-    width: 110%;
-    width: round(up, 110%, 1px);
-  }
-  .pan-hint {
-    position: absolute;
-    right: calc(4% + 141px);
-    bottom: 3%;
-    pointer-events: none;
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 600;
-    z-index: 2;
-    background: var(--paper);
-    padding: 8px 12px;
-    border-radius: 6px;
-  }
-}
 @media (max-width: 800px) {
   .reports {
     grid-column: 1/-1;
   }
-  .workbench {
+  .world {
     width: auto;
     min-width: 135%;
     min-width: round(up, 135%, 1px);
     aspect-ratio: 2.5;
   }
-  .pan-hint {
-    top: 18px;
-    bottom: auto;
-    left: calc(5% + 155px);
-    right: auto;
-    background: none;
-    padding-inline: 0;
-  }
-
   .explore {
     left: 5%;
     right: auto;
@@ -860,7 +821,6 @@ a {
   .birds {
     left: 49%;
   }
-  .pan-hint ~ .birds,
   .scene[data-reveal="true"] .birds {
     display: none;
   }
@@ -999,13 +959,13 @@ a {
 }
 
 @media (any-pointer: coarse) {
-  .pan-hint { display: block; }
+
   .explore { display: block; }
   .explore[hidden] { display: none; }
 }
 
 .island { display: none; }
-@media (max-width: 800px), (any-pointer: coarse) {
+@media screen {
   .island {
     display: block;
     position: absolute;
@@ -1089,7 +1049,7 @@ a {
   .dish span { bottom: auto; top: 100%; }
   .train span { bottom: 210%; left: auto; right: 0; }
 }
-@media (min-width: 801px) and (any-pointer: coarse) {
+@media (min-width: 801px) {
   .hillside { top: 44%; }
   .hillside :is(.dish,.beacon) span { bottom: auto; top: 100%; }
 }
