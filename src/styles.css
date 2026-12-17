@@ -835,3 +835,37 @@ a {
     bottom: 101%;
   }
 }
+.pulls {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+}
+.pulls a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 10px 0;
+}
+.pulls span {
+  font: 13px monospace;
+  color: var(--muted);
+  min-width: 145px;
+}
+.pulls .more {
+  font-weight: 650;
+  align-items: center;
+  gap: 5px;
+}
+.more span {
+  min-width: auto;
+  font-size: 18px;
+  line-height: 1;
+  align-self: baseline;
+}
+@media (max-width: 580px) {
+  .pulls a:not(.more) {
+    flex-direction: column;
+  }
+}

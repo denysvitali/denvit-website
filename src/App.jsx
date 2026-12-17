@@ -13,21 +13,18 @@ const cv = "https://cv.denv.it";
 const mathjs = "https://jwlss.pw/mathjs/";
 const upstream = [
   {
-    name: "Happy",
-    description:
-      "Built a setup wizard for starting coding sessions on mobile and desktop.",
+    repo: "happy #135",
+    title: "Use wizard for new session",
     href: "https://github.com/slopus/happy/pull/135",
   },
   {
-    name: "OpenHands",
-    description:
-      "Stopped the server from freezing while it cloned a workspace repository.",
+    repo: "OpenHands #9334",
+    title: "fix(runtime): use async in git clone",
     href: "https://github.com/OpenHands/OpenHands/pull/9334",
   },
   {
-    name: "OpenClaw",
-    description:
-      "Automated Docker image builds so people could self-host without building from source.",
+    repo: "openclaw #1602",
+    title: "Add Build & Release Docker Image workflows",
     href: "https://github.com/openclaw/openclaw/pull/1602",
   },
 ];
@@ -482,13 +479,26 @@ function Home({ night, toggle }) {
       <section className="projects wrap" aria-labelledby="upstream">
         <div className="bar">
           <h2 id="upstream">Upstream contributions</h2>
-          <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Adenysvitali+-user%3Adenysvitali">
-            All merged PRs <ArrowUpRight />
-          </a>
         </div>
-        {upstream.map((item) => (
-          <ProjectLink key={item.href} {...item} />
-        ))}
+        <ul className="pulls">
+          {upstream.map(({ repo, title, href }) => (
+            <li key={href}>
+              <a href={href}>
+                <span>{repo}</span>
+                {title}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              className="more"
+              href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Adenysvitali+-user%3Adenysvitali"
+            >
+              <span aria-hidden="true">…</span> See more merged PRs{" "}
+              <ArrowUpRight />
+            </a>
+          </li>
+        </ul>
       </section>
     </>
   );
