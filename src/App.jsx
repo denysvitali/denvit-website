@@ -27,6 +27,31 @@ const upstream = [
     title: "Add Build & Release Docker Image workflows",
     href: "https://github.com/openclaw/openclaw/pull/1602",
   },
+  {
+    repo: "go-coap #642",
+    title: "fix: set UDP source address to original destination IP for Fly.io",
+    href: "https://github.com/plgd-dev/go-coap/pull/642",
+  },
+  {
+    repo: "http #1830",
+    title: "fix(ok_http): trust manager init",
+    href: "https://github.com/dart-lang/http/pull/1830",
+  },
+  {
+    repo: "esp-hal #3837",
+    title: "feat(esp-wifi): add Country Code",
+    href: "https://github.com/esp-rs/esp-hal/pull/3837",
+  },
+  {
+    repo: "ente #5999",
+    title: "[mob] Trust the user trust store (Android)",
+    href: "https://github.com/ente/ente/pull/5999",
+  },
+  {
+    repo: "pgdog #133",
+    title: "Add ARM64 build",
+    href: "https://github.com/pgdogdev/pgdog/pull/133",
+  },
 ];
 
 const campaign =
