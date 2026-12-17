@@ -34,17 +34,17 @@ const research = [
 const ports = [
   {
     device: "Pixel C",
-    repo: "linux-on-pixel-c",
+    href: "https://github.com/pixelc-linux/documentation",
     description: "Arch Linux ARM on Google’s 2015 Android tablet.",
   },
   {
     device: "Surface Pro X",
-    repo: "surface-pro-x-linux",
+    href: github + "/surface-pro-x-linux",
     description: "Linux kernel patches for Microsoft’s SQ2 hardware.",
   },
   {
     device: "Daylight DC-1",
-    repo: "dc-1-pmos",
+    href: github + "/dc-1-pmos",
     description: "Alpine Linux with Plasma Mobile on a paper-like display.",
   },
 ];
@@ -183,12 +183,12 @@ function Landscape({ night, toggle }) {
   return (
     <div className="scene">
       <div className="workbench">
-        {ports.map(({ device, repo }) => (
+        {ports.map(({ device, href }) => (
           <a
-            key={repo}
+            key={href}
             className="device"
             data-device={device}
-            href={github + "/" + repo}
+            href={href}
             aria-label={device + " Linux project on GitHub"}
           >
             <span>
@@ -307,11 +307,11 @@ function Home({ night, toggle }) {
             GitHub <ArrowUpRight />
           </a>
         </div>
-        {ports.map(({ device, repo, description }) => (
+        {ports.map(({ device, href, description }) => (
           <ProjectLink
-            key={repo}
+            key={href}
             name={device}
-            href={github + "/" + repo}
+            href={href}
             description={description}
           />
         ))}
