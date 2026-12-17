@@ -15,10 +15,20 @@
       type="application/rss+xml"
     />
     <script>
+      const scene = document.documentElement.dataset;
+      function updateScene() {
+        const hour = new Date().getHours();
+        scene.theme = scene.preference !== "auto" ? scene.preference
+          : hour < 5 || hour >= 20 ? "night"
+          : hour < 8 ? "sunrise" : hour < 17 ? "day" : "sunset";
+      }
+      scene.preference = "auto";
       try {
-        if (localStorage.getItem("theme") === "night")
-          document.documentElement.dataset.theme = "night";
+        const saved = localStorage.getItem("theme");
+        if (["day", "night", "sunrise", "sunset"].includes(saved))
+          scene.preference = saved;
       } catch {}
+      updateScene();
     </script>
   </head>
   <body>

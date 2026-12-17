@@ -169,7 +169,19 @@ const posts = [
   },
 ];
 
+function Missing() {
+  return (
+    <div className="missing">
+      <img src="/images/penguin.svg" width="96" alt="" />
+      <h1>404</h1>
+      <p>Looks like I broke this one.</p>
+      <a href="/">Back to denv.it</a>
+    </div>
+  );
+}
+
 export const pages = {
+  "/404": { title: "Page not found · Denys Vitali", component: Missing },
   "/": { title: "Denys Vitali", component: Home },
   "/android/privacy": {
     title: "Privacy Policy · Denys Vitali",
@@ -192,19 +204,33 @@ function ArrowUpRight() {
 
 export default function App({ path }) {
   const { component: Page } = pages[path];
-  const [night, setNight] = useState(null);
-  useEffect(
-    () => setNight(document.documentElement.dataset.theme === "night"),
-    [],
-  );
+  const [theme, setTheme] = useState(null);
+  const [preference, setPreference] = useState("auto");
+  const night = theme && (theme === "night" || theme === "sunset");
+
+  useEffect(() => {
+    function refresh() {
+      window.updateScene();
+      setTheme(document.documentElement.dataset.theme);
+    }
+    setPreference(document.documentElement.dataset.preference);
+    refresh();
+    const timer = setInterval(refresh, 60000);
+    return () => clearInterval(timer);
+  }, []);
+
+  function choose(value) {
+    document.documentElement.dataset.preference = value;
+    window.updateScene();
+    setTheme(document.documentElement.dataset.theme);
+    setPreference(value);
+    try {
+      localStorage.setItem("theme", value);
+    } catch {}
+  }
 
   function toggle() {
-    const theme = night ? "day" : "night";
-    document.documentElement.dataset.theme = theme;
-    setNight(!night);
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {}
+    choose(night ? "day" : "night");
   }
 
   return (
@@ -221,7 +247,7 @@ export default function App({ path }) {
           <a href={blog}>
             Blog <ArrowUpRight />
           </a>
-          <ThemeSwitch night={night} toggle={toggle} />
+          <ThemeSwitch night={night} preference={preference} choose={choose} />
         </nav>
       </header>
       <main>
@@ -236,6 +262,8 @@ export default function App({ path }) {
       <footer className="wrap bar">
         <span>© Denys Vitali</span>
         <nav aria-label="Footer">
+          <a href="mailto:denys@denv.it">Contact</a>
+          <a href={github + ".gpg"} title="Public PGP key">PGP</a>
           <a href="/android/privacy/">Privacy</a>
           <a href={blog + "/index.xml"}>
             RSS <ArrowUpRight />
@@ -246,16 +274,16 @@ export default function App({ path }) {
   );
 }
 
-function ThemeSwitch({ night, toggle }) {
+function ThemeSwitch({ night, preference, choose }) {
   return (
-    <button
-      id="theme"
-      type="button"
-      aria-label="Night mode"
-      aria-pressed={night}
-      hidden={night === null}
-      onClick={toggle}
-    >
+    <label id="theme" hidden={night === null} title="Choose scenery">
+      <select aria-label="Time of day" value={preference} onChange={e => choose(e.target.value)}>
+        <option value="auto">Automatic (local time)</option>
+        <option value="sunrise">Sunrise</option>
+        <option value="day">Day</option>
+        <option value="sunset">Sunset</option>
+        <option value="night">Night</option>
+      </select>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         {night ? (
           <path d="M11 0h2v4h-2zM20 11h4v2h-4zM0 11h4v2H0zM11 20h2v4h-2zM3 3h2v2h2v2H5V5H3zM17 17h2v2h2v2h-2v-2h-2zM17 5h2V3h2v2h-2v2h-2zM3 19h2v-2h2v2H5v2H3zM9 6h6v1h2v2h1v6h-1v2h-2v1H9v-1H7v-2H6V9h1V7h2z" />
@@ -263,7 +291,38 @@ function ThemeSwitch({ night, toggle }) {
           <path d="M10 2H6v2H4v2H2v4H1v6h2v3h3v2h4v1h5v-1h3v-2h2v-2h2v-4h-2v2h-6v-1h-3v-2H9V9H8V5h2zM17 2h2v3h3v2h-3v3h-2V7h-3V5h3z" />
         )}
       </svg>
-    </button>
+    </label>
+  );
+}
+
+function Harbor() {
+  return (
+    <svg className="harbor" aria-hidden="true" viewBox="0 0 1984 794" preserveAspectRatio="none">
+      <g shapeRendering="crispEdges">
+        <g className="commuter">
+          {[0, 25, 50].map(x => (
+            <g key={x} transform={`translate(${x} 611)`}>
+              <path fill="#ede4cf" d="M0 0h22l2 3v4H0z" />
+              <path fill="#234064" d="M2 1h5v3H2zm7 0h5v3H9zm7 0h5v3h-5z"/>
+              <path fill="#bd4840" d="M0 5h24v2H0z"/>
+            </g>
+          ))}
+        </g>
+        {[0,1].map(i => (
+          <g key={i} transform={i ? "translate(172 704)" : "translate(204 669) scale(.7)"}>
+            <g className="sail">
+              <path fill="#fff4da" d="M0 0v-21L-9 0zm2 0v-15L9 0z"/>
+              <path fill="#88354c" d="M-11 1h22l-4 4H-7z"/>
+              <path fill="#fff4da" opacity=".6" d="M-18 6h23v1h-23z"/>
+            </g>
+          </g>
+        ))}
+        <path className="cursor" fill="#202840" d="M1103 529h17v6h-17z"/>
+      </g>
+      <g fill="none" stroke="#fff8e9" strokeWidth="4">
+        {[0,1,2].map(i => <path key={i} className="steam" style={{ animationDelay: -i * 1.5 + "s" }} d="M853 597q-10-10 2-20t1-20"/>)}
+      </g>
+    </svg>
   );
 }
 
@@ -291,6 +350,7 @@ function Landscape({ night, toggle }) {
         </span>
       </a>
       <div className="workbench">
+        <Harbor />
         {ports.map(({ device, href, id, description, docs }) => (
           <React.Fragment key={id}>
             <button
