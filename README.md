@@ -1,7 +1,7 @@
 # denv.it
 
-Denys Vitali’s personal site. React and Vite generate static HTML for the homepage,
-`/about/`, and `/android/privacy/`. The [blog](https://blog.denv.it) lives separately.
+Denys Vitali’s personal site. React and Vite generate static HTML for the homepage
+and `/android/privacy/`. The [blog](https://blog.denv.it) lives separately.
 
 Use Node.js 22.12+ and npm.
 

@@ -83,7 +83,6 @@ const posts = [
 
 export const pages = {
   "/": { title: "Denys Vitali", component: Home },
-  "/about": { title: "About · Denys Vitali", component: About },
   "/android/privacy": {
     title: "Privacy Policy · Denys Vitali",
     component: PrivacyPage,
@@ -128,7 +127,6 @@ export default function App({ path }) {
           denv.it
         </a>
         <nav aria-label="Main">
-          <a href="/about/">About</a>
           <a href={cv}>
             CV <ArrowUpRight />
           </a>
@@ -330,48 +328,6 @@ function ProjectLink({ name, href, description }) {
       <span>{description}</span>
       <ArrowUpRight />
     </a>
-  );
-}
-
-function About() {
-  return (
-    <>
-      <h1>About me</h1>
-      <p>
-        I’m Denys Vitali, a security researcher and developer. I build tools for
-        developers, from pipelines that ship software to sandboxes where coding
-        agents run.
-      </p>
-      <p>
-        Together with @CapacitorSet, I discovered a{" "}
-        <a href={mathjs}>remote code execution vulnerability in math.js</a>. I
-        also <a href="/#research">investigate scams and malware campaigns</a>.
-      </p>
-      <p>
-        At Niantic, I built tools to catch cloud configuration mistakes. At Open
-        Systems, I worked on observability for more than 10,000 devices and
-        contributed fixes to Prometheus Operator and Jaeger.
-      </p>
-      <p>
-        I like finding out what hardware can do once you get past the software
-        it shipped with. I’ve worked on Linux for the{" "}
-        <a href="https://github.com/pixelc-linux/documentation">Pixel C</a>,{" "}
-        <a href={github + "/surface-pro-x-linux"}>Surface Pro X</a> and{" "}
-        <a href={github + "/dc-1-pmos"}>Daylight DC-1</a>. Here are{" "}
-        <a href="https://x.com/DenysVitali/status/2093443438230299015">
-          photos of the Surface and Daylight running Linux
-        </a>
-        .
-      </p>
-      <p>
-        I also turned old phones into a{" "}
-        <a href={blog + "/posts/pmos-k3s-cluster/"}>Kubernetes cluster</a>.
-      </p>
-      <p>
-        Read <a href={cv}>my CV</a>, browse <a href={github}>my projects</a>, or
-        say hello on <a href="https://t.me/denvit">Telegram</a>.
-      </p>
-    </>
   );
 }
 
