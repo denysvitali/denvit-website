@@ -19,6 +19,11 @@ const research = [
     href: mathjs,
   },
   {
+    name: "COVID-19 certificates",
+    description: "My analysis of forged COVID-19 certificates leaked online.",
+    href: github + "/covid-cert-analysis",
+  },
+  {
     name: "UNK_DeadDrop",
     description: "Proofpoint’s report on the malware campaign I investigated.",
     href: "https://www.proofpoint.com/us/blog/threat-insight/dont-fear-repo-unkdeaddrop-phishing-campaign-targets-developers-steal",
