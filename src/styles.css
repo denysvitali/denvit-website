@@ -1087,7 +1087,7 @@ a {
 }
 @media (max-width: 800px) {
   .dish span { bottom: auto; top: 100%; }
-  .train span { bottom: 210%; }
+  .train span { bottom: 210%; left: auto; right: 0; }
 }
 @media (min-width: 801px) and (any-pointer: coarse) {
   .hillside { top: 44%; }
