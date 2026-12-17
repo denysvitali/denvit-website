@@ -328,6 +328,7 @@ function Harbor() {
 
 function Landscape({ night, toggle }) {
   const [reveal, setReveal] = useState(false);
+  const [panned, setPanned] = useState(false);
   return (
     <div className="scene" data-reveal={reveal}>
       <button
@@ -338,69 +339,81 @@ function Landscape({ night, toggle }) {
       >
         {reveal ? "Hide labels" : "Explore the desk"}
       </button>
-      <a
-        className="train"
-        href={github + "/gtfs-server"}
-        aria-label="GTFS server on GitHub"
+      {!panned && !reveal && night !== null && (
+        <span className="pan-hint" aria-hidden="true">Swipe to pan →</span>
+      )}
+      <div
+        className="panorama"
+        role="group"
+        aria-label="Harbor and desk panorama"
+        onScroll={panned ? undefined : event => {
+          if (Math.abs(event.currentTarget.scrollLeft) > 6) setPanned(true);
+        }}
       >
-        <span>
-          Next stop
-          <br />
-          <b>gtfs-server ↗</b>
-        </span>
-      </a>
-      <div className="workbench">
-        <Harbor />
-        {ports.map(({ device, href, id, description, docs }) => (
-          <React.Fragment key={id}>
-            <button
-              className="device"
-              data-device={device}
-              popoverTarget={id}
-              hidden={night === null}
-              aria-label={"Explore " + device}
-            >
-              <span>{device}</span>
-            </button>
-            <div
-              id={id}
-              popover="auto"
-              role="dialog"
-              aria-labelledby={id + "-heading"}
-              className="port"
-            >
+        <div className="workbench">
+          <a
+            className="train"
+            href={github + "/gtfs-server"}
+            aria-label="GTFS server on GitHub"
+          >
+            <span>
+              Next stop
+              <br />
+              <b>gtfs-server ↗</b>
+            </span>
+          </a>
+          <Harbor />
+          {ports.map(({ device, href, id, description, docs }) => (
+            <React.Fragment key={id}>
               <button
+                className="device"
+                data-device={device}
                 popoverTarget={id}
-                popoverTargetAction="hide"
-                aria-label="Close"
+                hidden={night === null}
+                aria-label={"Explore " + device}
               >
-                ×
+                <span>{device}</span>
               </button>
-              <h2 id={id + "-heading"}>{device}</h2>
-              <p>{description}</p>
-              <a href={href}>
-                {id === "pixel" ? "Project documentation" : "GitHub repository"}{" "}
-                <ArrowUpRight />
-              </a>
-              {docs && (
-                <a href={docs}>
-                  Documentation <ArrowUpRight />
+              <div
+                id={id}
+                popover="auto"
+                role="dialog"
+                aria-labelledby={id + "-heading"}
+                className="port"
+              >
+                <button
+                  popoverTarget={id}
+                  popoverTargetAction="hide"
+                  aria-label="Close"
+                >
+                  ×
+                </button>
+                <h2 id={id + "-heading"}>{device}</h2>
+                <p>{description}</p>
+                <a href={href}>
+                  {id === "pixel" ? "Project documentation" : "GitHub repository"}{" "}
+                  <ArrowUpRight />
                 </a>
-              )}
-            </div>
-          </React.Fragment>
-        ))}
-        <button
-          type="button"
-          className="lamp"
-          onClick={toggle}
-          hidden={night === null}
-          aria-label="Desk lamp night mode"
-          aria-pressed={night}
-          title={night ? "Switch to day" : "Switch to night"}
-        >
-          <span>{night ? "Day" : "Night"}</span>
-        </button>
+                {docs && (
+                  <a href={docs}>
+                    Documentation <ArrowUpRight />
+                  </a>
+                )}
+              </div>
+            </React.Fragment>
+          ))}
+          <button
+            type="button"
+            className="lamp"
+            onClick={toggle}
+            hidden={night === null}
+            aria-label="Desk lamp night mode"
+            aria-pressed={night}
+            title={night ? "Switch to day" : "Switch to night"}
+          >
+            <span>{night ? "Day" : "Night"}</span>
+          </button>
+        </div>
       </div>
       <svg
         aria-hidden="true"

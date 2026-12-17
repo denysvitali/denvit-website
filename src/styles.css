@@ -136,6 +136,13 @@ a {
   position: absolute;
   inset: max(6%, 320px - 19vw) 0 0;
 }
+.panorama {
+  position: absolute;
+  inset: 0;
+}
+.pan-hint { display: none; }
+.birds, .meteor { pointer-events: none; }
+
 /* The lamp and device links share the artwork’s coordinate system, even when cropped. */
 .workbench {
   position: absolute;
@@ -563,11 +570,7 @@ a {
     height: clamp(195px, 53vw, 360px);
     order: 1;
   }
-  .workbench {
-    inset: 0 0 auto auto;
-    height: 100%;
-    aspect-ratio: 2.5;
-  }
+
   .workbench::before {
     mask-image: linear-gradient(transparent, black 17%);
   }
@@ -783,12 +786,53 @@ a {
     bottom: 3%;
   }
 }
+@media (max-width: 800px), (any-pointer: coarse) {
+  .panorama {
+    /* Start at the desk on the right, with native touch inertia and zoom. */
+    direction: rtl;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .workbench {
+    direction: ltr;
+    position: relative;
+    height: 100%;
+    width: 110%;
+    width: round(up, 110%, 1px);
+  }
+  .pan-hint {
+    position: absolute;
+    right: calc(4% + 141px);
+    bottom: 3%;
+    pointer-events: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 2;
+    background: var(--paper);
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+}
 @media (max-width: 800px) {
   .reports {
     grid-column: 1/-1;
   }
-  .scene {
-    overflow: hidden;
+  .workbench {
+    width: auto;
+    min-width: 135%;
+    min-width: round(up, 135%, 1px);
+    aspect-ratio: 2.5;
+  }
+  .pan-hint {
+    top: 18px;
+    bottom: auto;
+    left: calc(5% + 141px);
+    right: auto;
+    background: none;
+    padding-inline: 0;
   }
 
   .explore {
@@ -797,19 +841,9 @@ a {
     top: 18px;
   }
   .train {
-    display: none;
-  }
-  .scene[data-reveal="true"] .train {
-    display: block;
-    left: calc(5% + 104px);
-    top: 10px;
-    width: auto;
-    height: auto;
-    bottom: auto;
+    height: 16%;
   }
   .train span {
-    position: static;
-    display: block;
     font-size: 10px;
     padding: 4px 8px;
   }
@@ -826,6 +860,7 @@ a {
   .birds {
     left: 49%;
   }
+  .pan-hint ~ .birds,
   .scene[data-reveal="true"] .birds {
     display: none;
   }
@@ -961,4 +996,10 @@ a {
   .site .project-link { display: grid; grid-template-columns: 155px 1fr; gap: 4px; }
   .site .project-link, .site .pulls a { padding: 2pt 0; }
   .site .pulls .more { display: none; }
+}
+
+@media (any-pointer: coarse) {
+  .pan-hint { display: block; }
+  .explore { display: block; }
+  .explore[hidden] { display: none; }
 }
