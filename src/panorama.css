@@ -52,8 +52,6 @@
 .navigator button {
   background: none;
   padding: 3px 0;
-}
-.navigator button:first-child {
   font: bold 18px/1 sans-serif;
 }
 .navigator i {
@@ -81,11 +79,6 @@
   .scene .explore {
     font-size: 11px;
     padding: 9px;
-  }
-}
-@media (max-width: 360px) {
-  .navigator span {
-    display: none;
   }
 }
 .lab,
@@ -364,11 +357,6 @@
     }
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ride {
-    display: none;
-  }
-}
 .port .shell {
   font: 14px/1.5 monospace;
   background: #11213a;
@@ -475,4 +463,11 @@
   @keyframes hop {
     50% { transform: translateY(-80%) rotate(15deg); }
   }
+}
+.scene[data-away="false"] .navigator {
+  background: transparent;
+  pointer-events: none;
+}
+.scene[data-away="false"] .navigator :is(button, i) {
+  display: none;
 }

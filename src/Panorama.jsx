@@ -86,10 +86,8 @@ const clamp = (n, max) => Math.min(max, Math.max(0, n));
 export function Panorama({ children, travel }) {
   const viewport = useRef();
   const world = useRef();
-  const rail = useRef();
   const [spot, setSpot] = useState(null);
   const [found, setFound] = useState(false);
-  const [following, follow] = useState(false);
   const [season, setSeason] = useState("");
   const [moved, setMoved] = useState(false);
 
@@ -118,7 +116,6 @@ export function Panorama({ children, travel }) {
     w.style.removeProperty("height");
     el.scrollLeft = w.offsetWidth * 1.6 - el.clientWidth;
     el.scrollTop = 0;
-    follow(false);
     update();
   }
 
@@ -145,7 +142,6 @@ export function Panorama({ children, travel }) {
     let drag, suppressClick, pinch;
     function down(e) {
       suppressClick = false;
-      follow(false);
       if (
         e.pointerType === "mouse" &&
         e.button === 0 &&
@@ -223,31 +219,6 @@ export function Panorama({ children, travel }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (!following) return;
-    const el = viewport.current;
-    el.scrollTop = el.scrollHeight;
-    const train = rail.current;
-    const animation = train.getAnimations()[0];
-    if (!animation) return;
-    const start = el.scrollLeft;
-    animation.currentTime = 0;
-    let frame;
-    function ride() {
-      const target =
-        el.scrollLeft +
-        train.getBoundingClientRect().left +
-        train.offsetWidth / 2 -
-        el.clientWidth / 2;
-      const t = clamp(animation.currentTime / 1500, 1);
-      el.scrollLeft = start + (target - start) * t * t * (3 - 2 * t);
-      if (animation.currentTime >= 18500) follow(false);
-      else frame = requestAnimationFrame(ride);
-    }
-    ride();
-    return () => cancelAnimationFrame(frame);
-  }, [following]);
-
   return (
     <>
       <div
@@ -257,13 +228,12 @@ export function Panorama({ children, travel }) {
         ref={viewport}
         onDragStart={(e) => e.preventDefault()}
         onScroll={update}
-        onWheel={() => follow(false)}
       >
         <div ref={world} className="world" data-season={season}>
           <div className="workbench">
             {children}
             <div className="route">
-              <div className="railcar" ref={rail} />
+              <div className="railcar" />
               <a
                 className="flight"
                 href={travel}
@@ -300,9 +270,6 @@ export function Panorama({ children, travel }) {
       <div className="navigator">
         <button onClick={home} aria-label="Return to desk">
           ⌂
-        </button>
-        <button className="ride" onClick={() => follow(!following)}>
-          {following ? "Stop" : "Follow train"}
         </button>
         {!moved && <span>↔ Pan</span>}
         <i />
