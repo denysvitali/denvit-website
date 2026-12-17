@@ -228,7 +228,8 @@ function Home({ night, toggle }) {
         <div className="intro wrap">
           <h1 id="name">Denys Vitali</h1>
           <p>
-            I <a href="#code">build</a> and <a href="#research">break</a> stuff.
+            I <a href={github + "?tab=repositories&q=&type=source"}>build</a>{" "}
+            and <a href="#research">break</a> stuff.
           </p>
           <div className="actions">
             <a className="cta" href={blog}>
