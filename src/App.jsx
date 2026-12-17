@@ -57,6 +57,35 @@ const profiles = [
   [siInstagram, "https://instagram.com/denvit"],
 ];
 
+const talks = [
+  {
+    title: "I’m a Happy engineer",
+    date: "March 2026",
+    image: "happy",
+    video: "https://youtu.be/f1a_MRLibqU",
+  },
+  {
+    title: "Building a photobooth from scratch",
+    date: "April 2025",
+    image: "photobooth",
+    video: "https://www.youtube.com/watch?v=Sc1bdh_iiSA",
+    slides: "https://photobooth.slides.denv.it/",
+  },
+  {
+    title: "Porting Go to a new microcontroller",
+    date: "December 2023",
+    image: "microcontroller",
+    slides:
+      "https://docs.google.com/presentation/d/18jWccV-F2FguZiB5gXLkQFAhUFK_yl7FwkgtldwstxI/edit?usp=drivesdk",
+  },
+  {
+    title: "Introduction to Go Generics",
+    date: "April 2022",
+    image: "generics",
+    slides: "https://go-generics.slides.denv.it/",
+  },
+];
+
 const posts = [
   {
     title: "postmarketOS-powered Kubernetes cluster",
@@ -281,6 +310,34 @@ function Home({ night, toggle }) {
               </div>
               <h3>{title}</h3>
             </a>
+          ))}
+        </div>
+      </section>
+      <section className="projects wrap" aria-labelledby="talks">
+        <h2 id="talks">Talks</h2>
+        <div className="talks">
+          {talks.map(({ title, date, image, video, slides }) => (
+            <article key={image}>
+              <a href={video || slides}>
+                <img
+                  src={"/images/" + image + ".webp"}
+                  width="832"
+                  height="465"
+                  alt=""
+                />
+                <div className="meta">
+                  {date} · {video ? "Video" : "Slides"}
+                </div>
+                <h3>
+                  {title}&nbsp;<ArrowUpRight />
+                </h3>
+              </a>
+              {video && slides && (
+                <a className="slides" href={slides}>
+                  View slides <ArrowUpRight />
+                </a>
+              )}
+            </article>
           ))}
         </div>
       </section>

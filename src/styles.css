@@ -348,6 +348,46 @@ a {
   font-size: 16px;
   font-weight: 680;
 }
+.talks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+.talks img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+.talks h3 {
+  text-wrap: balance;
+  font-size: 20px;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+.talks .arrow {
+  width: 0.8em;
+  height: 0.8em;
+  margin: 0;
+}
+.slides {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 1050px) {
+  .talks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .talks {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
 .stories {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
