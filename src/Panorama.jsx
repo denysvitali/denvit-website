@@ -71,7 +71,7 @@ export function Workshop({ slides, cluster, firmware }) {
       <a className="iron" href={firmware}>
         <span>ESP firmware</span>
       </a>
-      <a className="phones" href={cluster}>
+      <a className="phones" href={cluster} aria-label="postmarketOS cluster on the OnePlus 5T and OnePlus 8 Pro">
         <span>postmarketOS</span>
       </a>
       <a className="rack" href="#upstream">
