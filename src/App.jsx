@@ -13,20 +13,22 @@ const cv = "https://cv.denv.it";
 const mathjs = "https://jwlss.pw/mathjs/";
 const upstream = [
   {
-    name: "Prometheus Operator",
+    name: "Happy",
     description:
-      "Fixed Alertmanager peer discovery when using a custom Kubernetes Service.",
-    href: "https://github.com/prometheus-operator/prometheus-operator/pull/7512",
+      "Built a setup wizard for starting coding sessions on mobile and desktop.",
+    href: "https://github.com/slopus/happy/pull/135",
   },
   {
-    name: "Jaeger",
-    description: "Added the pprof extension for CPU and memory profiling.",
-    href: "https://github.com/jaegertracing/jaeger/pull/7073",
+    name: "OpenHands",
+    description:
+      "Stopped the server from freezing while it cloned a workspace repository.",
+    href: "https://github.com/OpenHands/OpenHands/pull/9334",
   },
   {
-    name: "Waypoint",
-    description: "Made deployment URLs visible in the Waypoint UI.",
-    href: "https://github.com/hashicorp/waypoint/pull/1739",
+    name: "OpenClaw",
+    description:
+      "Automated Docker image builds so people could self-host without building from source.",
+    href: "https://github.com/openclaw/openclaw/pull/1602",
   },
 ];
 
